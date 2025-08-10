@@ -7,7 +7,7 @@ import java.lang.RuntimeException
 class NotesServiceTest {
 
 
-    // === ТЕСТЫ НА ДОБАВЛЕНИЕ ЗАМЕТОК ===
+    // ТЕСТЫ НА ДОБАВЛЕНИЕ ЗАМЕТОК
     @Test
     fun testAddNote() {
         val newNoteId = NotesService()
@@ -16,7 +16,7 @@ class NotesServiceTest {
         assertTrue(newNoteId.notes.size == 1)
     }
 
-    // === ТЕСТЫ НА РЕДАКТИРОВАНИЕ ЗАМЕТКИ ===
+    // ТЕСТЫ НА РЕДАКТИРОВАНИЕ ЗАМЕТКИ
     @Test
     fun testEditNote() {
         val initialNoteId = NotesService()
@@ -29,7 +29,7 @@ class NotesServiceTest {
         assertEquals(editedNote.commentPrivacy, 1)
     }
 
-    // === ТЕСТЫ НА ПОИСК ЗАМЕТОК ===
+    //  ТЕСТЫ НА ПОИСК ЗАМЕТОК
     @Test
     fun testGetNoteById() {
         val noteId = NotesService()
@@ -39,7 +39,7 @@ class NotesServiceTest {
         assertEquals(retrievedNote.text, "Текст заметки")
     }
 
-    // === ТЕСТЫ НА УДАЛЕНИЕ ЗАМЕТОК ===
+    // =ТЕСТЫ НА УДАЛЕНИЕ ЗАМЕТОК
     @Test(expected = NotesNotFoundException::class)
     fun testDeleteNonExistingNote() {
         val del = NotesService()
@@ -54,7 +54,7 @@ class NotesServiceTest {
         assertFalse(noteId.notes.any { it.nId.equals(noteId) })
     }
 
-    // === ТЕСТЫ НА СОЗДАНИЕ КОММЕНТАРИЕВ ===
+    // ТЕСТЫ НА СОЗДАНИЕ КОММЕНТАРИЕВ
     @Test
     fun testCreateComment() {
         val notesService = NotesService()
@@ -66,7 +66,7 @@ class NotesServiceTest {
         assertTrue(notesService.comment.any { it.noteId == noteId })
     }
 
-    // === ТЕСТЫ НА УДАЛЕНИЕ КОММЕНТАРИЯ ===
+    // ТЕСТЫ НА УДАЛЕНИЕ КОММЕНТАРИЯ
     @Test(expected = NotesNotFoundException::class)
     fun testDeleteNonExistingComment() {
         val del = NotesService()
@@ -82,7 +82,7 @@ class NotesServiceTest {
         assertFalse(noteId.comment.any { it.noteId.equals(noteId) })
     }
 
-    // === ТЕСТЫ НА ВОССТАНОВЛЕНИЕ КОММЕНТАРИЯ ===
+    //  ТЕСТЫ НА ВОССТАНОВЛЕНИЕ КОММЕНТАРИЯ
     @Test
     fun testRestoreComment() {
         val notesService = NotesService()
@@ -93,7 +93,7 @@ class NotesServiceTest {
         assertTrue(notesService.comment.any { it.noteId == noteId })
     }
 
-    // === ТЕСТЫ НА ОБРАБОТКУ ОШИБОК ===
+    //  ТЕСТЫ НА ОБРАБОТКУ ОШИБОК
     @Test(expected = NotesNotFoundException::class)
     fun testErrorHandlingForNonExistentNote() {
         val gB = NotesService()
